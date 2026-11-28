@@ -59,7 +59,7 @@ const Header = () => {
 
     return (
         <div className="bg-[#161410]">
-            {showCart && <Cart />}
+            {showCart && <Cart setShowCart={setShowCart} showCart={showCart} />}
             <div className={`
                 flex items-center justify-between 
                 w-full md:w-184.25 p-3 mx-auto    
