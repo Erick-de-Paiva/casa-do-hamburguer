@@ -3,10 +3,12 @@ import { UserContext } from "../context/UserContext"
 import { useContext, useEffect, useState } from "react"
 import { LogOut, ShoppingCart, Box, LayoutGrid, Plus } from "lucide-react"
 import Cart from "./Cart"
+import { CartItemContext } from "../context/CartItemsContext"
 
 const Header = () => {
     const [showCart, setShowCart] = useState<boolean>(false)
     const { user, setUser } = useContext(UserContext)
+    const { cartItems } = useContext(CartItemContext)
     const location = useLocation()
 
     const handleAuthUser = async () => {
@@ -105,7 +107,9 @@ const Header = () => {
                                 rounded-full h-5 w-5 
                                 bg-[#F2DAAC] text-[#161410]
                                 absolute -top-4 -right-4
-                            `}>1</p>
+                            `}>
+                                {cartItems.length}
+                            </p>
                         </div>
 
                         <div className="flex items-center gap-2">
