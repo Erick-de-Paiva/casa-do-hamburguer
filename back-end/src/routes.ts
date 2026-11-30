@@ -17,4 +17,4 @@ router.get("/get-products", getProducts)
 router.delete("/delete-product/:id", authMiddleware, deleteProduct)
 
 // Cart
-router.get("/get-cart-items", getCartItems)
+router.get("/get-cart-items", authMiddleware, getCartItems)

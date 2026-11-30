@@ -2,9 +2,17 @@ import type { Request, Response } from "express";
 import { prisma } from "../db.js";
 
 export async function getCartItems(req: Request, res: Response) {
-    const cartItems = await prisma.cartItem.findMany({
-        include: { user: true }
-    })
+    try {
+        const { user } = req
 
-    res.json(cartItems)
+        const cartItems = await prisma.cartItem.findMany({
+            where: { userId: user.id },
+            include: { user: true }
+        })
+
+        res.json(cartItems)
+    } catch (error) {
+        res.status(500).json({ message: "Erro no servidor" })
+        return
+    }
 }
