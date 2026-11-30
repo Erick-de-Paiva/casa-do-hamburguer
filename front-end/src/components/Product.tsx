@@ -89,7 +89,8 @@ const Product = ({
                         </p>
                         <ShoppingCart 
                             size={18} 
-                            className="cursor-pointer" 
+                            className="cursor-pointer"
+                            onClick={() => alert(id)} 
                         />
                     </div>
                 </div>
