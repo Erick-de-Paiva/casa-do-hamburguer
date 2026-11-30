@@ -1,23 +1,31 @@
 import { ChevronLeft, ChevronRight, Trash } from "lucide-react"
+import { formatterPrice } from "../utils/formatterPrice"
 
-const CartItem = () => {
+type CartItemType = {
+    title: string;
+    price: number;
+    img: string
+    id: string
+}
+
+const CartItem = ({ title, price, img, id }: CartItemType) => {
     return (
         <div className="flex items-center gap-3">
             <img 
-                src="./duplo-da-casa.png" 
+                src={`./${img}`} 
                 alt="" 
                 className="w-25 rounded-md" 
             />
 
             <div className="flex-1">
-                <p className="font-bold uppercase">
-                    Duplo da Casa
+                <p className="text-sm font-bold uppercase">
+                    {title}
                 </p>
-                <p className="font-bold text-[#848484]">
-                    28,90
+                <p className="text-sm font-bold text-[#848484]">
+                    {formatterPrice(price)}
                 </p>
 
-                <div className="flex mt-1 gap-3">
+                <div className="flex mt-1 items-center gap-4">
                     <ChevronLeft
                         size={25} 
                         className={`
@@ -26,7 +34,7 @@ const CartItem = () => {
                             cursor-pointer
                         `} 
                     />                
-                    <p className="font-bold">
+                    <p className="text-sm font-bold">
                         1
                     </p>                            
                     <ChevronRight 
@@ -40,7 +48,11 @@ const CartItem = () => {
                 </div>
             </div>
 
-            <Trash size={18} className="cursor-pointer" />
+            <Trash 
+                size={18} 
+                className="cursor-pointer"
+                onClick={() => alert(id)}
+            />
         </div>
     )
 }
