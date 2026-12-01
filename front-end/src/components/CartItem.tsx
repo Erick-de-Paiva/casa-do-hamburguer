@@ -4,11 +4,12 @@ import { formatterPrice } from "../utils/formatterPrice"
 type CartItemType = {
     title: string;
     price: number;
-    img: string
-    id: string
+    img: string;
+    id: string;
+    quantity: number;
 }
 
-const CartItem = ({ title, price, img, id }: CartItemType) => {
+const CartItem = ({ title, price, img, id, quantity }: CartItemType) => {
     return (
         <div className="flex items-center gap-3">
             <img 
@@ -35,7 +36,7 @@ const CartItem = ({ title, price, img, id }: CartItemType) => {
                         `} 
                     />                
                     <p className="text-sm font-bold">
-                        1
+                        {quantity}
                     </p>                            
                     <ChevronRight 
                         size={25} 

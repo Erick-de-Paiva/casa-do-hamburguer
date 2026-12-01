@@ -59,6 +59,12 @@ const Header = () => {
         }
     }
 
+    let cartQuantity = 0
+
+    for(let i = 0; i < cartItems.length; i++) {
+        cartQuantity += cartItems[i].quantity
+    }
+
     return (
         <div className="bg-[#161410]">
             {showCart && <Cart setShowCart={setShowCart} showCart={showCart} />}
@@ -108,7 +114,7 @@ const Header = () => {
                                 bg-[#F2DAAC] text-[#161410]
                                 absolute -top-4 -right-4
                             `}>
-                                {cartItems.length}
+                                {cartQuantity}
                             </p>
                         </div>
 

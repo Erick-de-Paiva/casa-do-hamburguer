@@ -26,7 +26,11 @@ const Product = ({
                 credentials: "include"
             })
 
+            const data = await response.json()
+            console.log(data)
+
             if (!response.ok) {
+                console.log("Erro ao realizar a requisição")
                 return
             }
 
@@ -43,6 +47,25 @@ const Product = ({
 
             const data = await response.json()
             setProducts(data)
+        } catch (error) {
+            console.log(error)
+            return
+        }
+    }
+
+    const newCartItem = async () => {
+        try {
+            const response = await fetch("http://localhost:3000/create-cart-item", {
+                method: "POST",
+                headers: { "Content-type": "application/json" },
+                credentials: "include",
+                body: JSON.stringify({ productId: id })  
+            })
+
+            console.log(response)
+
+            const data = await response.json()
+            console.log(data)
         } catch (error) {
             console.log(error)
             return
@@ -90,7 +113,7 @@ const Product = ({
                         <ShoppingCart 
                             size={18} 
                             className="cursor-pointer"
-                            onClick={() => alert(id)} 
+                            onClick={() => newCartItem()} 
                         />
                     </div>
                 </div>
