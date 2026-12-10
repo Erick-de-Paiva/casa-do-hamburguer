@@ -13,6 +13,31 @@ const Cart = ({ setShowCart, showCart }: CartTypeProps) => {
     // const [cartItems, setCartItems] = useState<CartItemType[]>([])
     const { cartItems, setCartItems } = useContext(CartItemContext)
 
+    async function handleCreateOrder() {
+        try {
+            const response = await fetch("http://localhost:3000/create-order",{
+                method: "POST",
+                credentials: "include"
+            })
+
+            if (cartItems.length === 0) {
+                console.log("Carrinho vazio")
+                return
+            }
+
+            if (!response.ok) {
+                console.log("Erro ao finalizar pedido")
+                return
+            }
+
+            setCartItems([])
+            setShowCart(false)
+        } catch (error) {
+            console.log(error)
+            return
+        }
+    }
+
     const getCartItems = async () => {
         try {
             const response = await fetch("http://localhost:3000/get-cart-items", {
@@ -62,7 +87,7 @@ const Cart = ({ setShowCart, showCart }: CartTypeProps) => {
                 ))}
             </div>
 
-            <Button title="Finalizar Pedido" />
+            <Button title="Finalizar Pedido" onClick={handleCreateOrder} />
         </div>
     )
 }
