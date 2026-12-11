@@ -54,6 +54,27 @@ const CartItem = ({ title, price, img, id, quantity }: CartItemType) => {
         }
     }
 
+    const handleRemove = async () => {
+        try {
+            const response = await fetch(
+                `http://localhost:3000/delete-cart-item/${id}`,
+                {
+                    method: "DELETE",
+                    credentials: "include"
+                }
+            )
+
+            if (!response.ok) {
+                console.log("Erro ao remover item do carrinho")
+                return
+            }
+
+            await getCartItems()
+        } catch (error) {
+
+        }
+    }
+
     return (
         <div className="flex items-center gap-3">
             <img 
@@ -98,7 +119,7 @@ const CartItem = ({ title, price, img, id, quantity }: CartItemType) => {
             <Trash 
                 size={18} 
                 className="cursor-pointer"
-                onClick={() => alert(id)}
+                onClick={handleRemove}
             />
         </div>
     )
