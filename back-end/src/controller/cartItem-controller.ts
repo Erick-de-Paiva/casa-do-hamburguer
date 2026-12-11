@@ -7,7 +7,7 @@ export async function getCartItems(req: Request, res: Response) {
 
         const cartItems = await prisma.cartItem.findMany({
             where: { userId: user.id },
-            include: { user: true }
+            include: { product: true }
         })
 
         res.json(cartItems)
