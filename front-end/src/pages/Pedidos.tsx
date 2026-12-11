@@ -1,12 +1,31 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import CardPedido from "../components/CardPedido"
 
 const Pedidos = () => {
     const [category, setCategory] = useState("Pendente")
+    const [orders, setOrders] = useState([])
 
     const handleChangeCategory = (newCategory: string) => {
         setCategory(newCategory)
     }
+
+    async function getOrders() {
+        try {
+            const response = await fetch("http://localhost:3000/get-orders", {
+                credentials: "include"
+            })
+
+            const data = await response.json()
+            setOrders(data)
+        } catch (error) {
+            console.log(error)
+            return
+        }
+    }
+
+    useEffect(() =>{
+        getOrders()
+    }, [])
 
     const getCategoryClass = (categoryName: string) => {
         const elementoSelecionado = 
@@ -48,14 +67,16 @@ const Pedidos = () => {
             </div>   
 
             <div className="grid grid-cols-3 gap-3">
-                <CardPedido 
-                    id={7} 
-                    name="Erick" 
-                    date="26/11/2026" 
-                    orderTime="16:00"
-                    deliveredTime="17:00"
-                    total={666.66}
-                />      
+                {orders.map((order) => (
+                    <CardPedido 
+                        id={7} 
+                        name="Erick" 
+                        date="26/11/2026" 
+                        orderTime="16:00"
+                        deliveredTime="17:00"
+                        total={666.66}
+                    />
+                ))}    
             </div>    
         </div>
     )

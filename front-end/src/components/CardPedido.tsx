@@ -54,7 +54,7 @@ const cardPedido = ({ id, name, date, orderTime, deliveredTime, total }: CardPed
 
                 <div className="mt-1 h-0.5 w-full bg-[#32343E]"></div>
 
-                <p className="text-right text-lg font-bold">R${total}</p>                        
+                <p className="text-right text-lg font-bold">{total}</p>                        
             </div>    
         </div>
     )
