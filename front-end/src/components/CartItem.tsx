@@ -71,7 +71,7 @@ const CartItem = ({ title, price, img, id, quantity }: CartItemType) => {
 
             await getCartItems()
         } catch (error) {
-
+            console.log(error)
         }
     }
 

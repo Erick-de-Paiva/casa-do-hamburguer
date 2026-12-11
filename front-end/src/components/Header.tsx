@@ -8,7 +8,7 @@ import { CartItemContext } from "../context/CartItemsContext"
 const Header = () => {
     const [showCart, setShowCart] = useState<boolean>(false)
     const { user, setUser } = useContext(UserContext)
-    const { cartItems, setCartItems } = useContext(CartItemContext)
+    const { cartItems, getCartItems } = useContext(CartItemContext)
     const location = useLocation()
 
     const handleAuthUser = async () => {
@@ -45,6 +45,7 @@ const Header = () => {
         }
     }
 
+    /*
     const getCartItems = async () => {
         try {
             const response = await fetch("http://localhost:3000/get-cart-items", {
@@ -63,6 +64,7 @@ const Header = () => {
             return
         }
     }
+    */    
 
     useEffect(() => {
         handleAuthUser()

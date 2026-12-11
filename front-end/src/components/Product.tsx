@@ -11,11 +11,10 @@ const Product = ({
     description, 
     price, 
     img, 
-    category,
     setProducts 
 }: ProductProps) => {
     const { user } = useContext(UserContext)
-    const { cartItems, setCartItems } = useContext(CartItemContext)
+    const { getCartItems } = useContext(CartItemContext)
 
     const handleDeleteProduct = async (id: string) => {
         try {
@@ -55,6 +54,7 @@ const Product = ({
         }
     }
 
+    /*
     const getCartItems = async () => {
         try {
             const response = await fetch("http://localhost:3000/get-cart-items", {
@@ -73,6 +73,7 @@ const Product = ({
             return
         }
     }
+    */    
 
     const newCartItem = async () => {
         try {
