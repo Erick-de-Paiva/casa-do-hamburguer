@@ -38,26 +38,26 @@ const Cart = ({ setShowCart, showCart }: CartTypeProps) => {
         }
     }
 
-    const getCartItems = async () => {
-        try {
-            const response = await fetch("http://localhost:3000/get-cart-items", {
-                credentials: "include"
-            })
+    useEffect(() => {
+        const getCartItems = async () => {
+            try {
+                const response = await fetch("http://localhost:3000/get-cart-items", {
+                    credentials: "include"
+                })
 
-            if (!response.ok) {
-                console.log("Erro ao realizar a requisição")
+                if (!response.ok) {
+                    console.log("Erro ao realizar a requisição")
+                    return
+                }
+
+                const data = await response.json()
+                setCartItems(data)
+            } catch (error) {
+                console.log(error)
                 return
             }
-
-            const data = await response.json()
-            setCartItems(data)
-        } catch (error) {
-            console.log(error)
-            return
         }
-    }
 
-    useEffect(() => {
         getCartItems()
     }, [])
 

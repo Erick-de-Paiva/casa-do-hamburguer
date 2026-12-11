@@ -1,5 +1,7 @@
 import { ChevronLeft, ChevronRight, Trash } from "lucide-react"
 import { formatterPrice } from "../utils/formatterPrice"
+import { useContext } from "react";
+import { CartItemContext } from "../context/CartItemsContext";
 
 type CartItemType = {
     title: string;
@@ -10,6 +12,8 @@ type CartItemType = {
 }
 
 const CartItem = ({ title, price, img, id, quantity }: CartItemType) => {
+    const { getCartItems } = useContext(CartItemContext)
+
     const handleIncrease = async () => {
         try {
             const response = await fetch("http://localhost:3000/create-cart-item", {
@@ -23,6 +27,8 @@ const CartItem = ({ title, price, img, id, quantity }: CartItemType) => {
                 console.log("Erro ao aumentar quantidade")
                 return
             }
+
+            await getCartItems()
         } catch (error) {
             console.log(error)
         }
@@ -41,6 +47,8 @@ const CartItem = ({ title, price, img, id, quantity }: CartItemType) => {
                 console.log("Erro ao diminuir quantidade")
                 return
             }
+
+            await getCartItems()
         } catch (error) {
             console.log(error)
         }
