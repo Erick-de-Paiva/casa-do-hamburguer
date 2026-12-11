@@ -88,7 +88,10 @@ const CartItem = ({ title, price, img, id, quantity }: CartItemType) => {
                     {title}
                 </p>
                 <p className="text-sm font-bold text-[#848484]">
-                    {formatterPrice(price)}
+                    Unitário: {formatterPrice(price)}
+                </p>
+                <p className="text-sm font-bold">
+                    Subtotal: {formatterPrice(price * quantity)}
                 </p>
 
                 <div className="flex mt-1 items-center gap-4">
