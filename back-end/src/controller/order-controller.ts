@@ -48,3 +48,29 @@ export async function createOrder(req: Request, res: Response) {
         return
     }
 }
+
+export async function getOrders(req: Request, res: Response) {
+    try {
+        if (!req.user.admin) {
+            res.status(403).json({ message: "Usuario não autorizado" })
+            return
+        }
+
+        const orders = await prisma.order.findMany({
+            orderBy: { createdAt: "desc" },
+            include: {
+                user: {
+                    select: { id: true, name: true }
+                },
+                items: {
+                    include: {product: true}
+                }
+            }
+        })
+
+        return res.json(orders)
+    } catch (error) {
+        res.status(500).json({ message: "Erro ao buscar pedidos" })
+        return
+    }
+}

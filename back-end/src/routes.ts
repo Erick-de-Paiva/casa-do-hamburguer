@@ -3,7 +3,7 @@ import { auth, login, logout, register } from './controller/user-controller.js'
 import { authMiddleware } from './middlewares/auth.js'
 import { deleteProduct, getProducts } from "./controller/product-controller.js"
 import { getCartItems, createCartItems, decreaseCartItem, deleteCartItem } from './controller/cartItem-controller.js'
-import { createOrder } from './controller/order-controller.js'
+import { createOrder, getOrders } from './controller/order-controller.js'
 
 export const router = Router()
 
@@ -25,3 +25,4 @@ router.delete("/delete-cart-item/:productId", authMiddleware, deleteCartItem)
 
 // Orders
 router.post("/create-order", authMiddleware, createOrder)
+router.get("/get-orders", authMiddleware, getOrders)
