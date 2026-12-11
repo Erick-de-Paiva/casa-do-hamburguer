@@ -10,6 +10,42 @@ type CartItemType = {
 }
 
 const CartItem = ({ title, price, img, id, quantity }: CartItemType) => {
+    const handleIncrease = async () => {
+        try {
+            const response = await fetch("http://localhost:3000/create-cart-item", {
+                method: "POST",
+                headers: { "content-Type": "application/json" },
+                credentials: "include",
+                body: JSON.stringify({ productId: id })
+            })
+
+            if (!response.ok) {
+                console.log("Erro ao aumentar quantidade")
+                return
+            }
+        } catch (error) {
+            console.log(error)
+        }
+    }
+
+    const handleDecrease = async () => {
+        try {
+            const response = await fetch("http://localhost:3000/decrease-cart-item", {
+                method: "POST",
+                headers: { "content-Type": "application/json" },
+                credentials: "include",
+                body: JSON.stringify({ productId: id })
+            })
+
+            if (!response.ok) {
+                console.log("Erro ao diminuir quantidade")
+                return
+            }
+        } catch (error) {
+            console.log(error)
+        }
+    }
+
     return (
         <div className="flex items-center gap-3">
             <img 
@@ -34,7 +70,7 @@ const CartItem = ({ title, price, img, id, quantity }: CartItemType) => {
                             bg-[#C92A0E] text-white 
                             cursor-pointer
                         `}
-                        onClick={} 
+                        onClick={handleDecrease} 
                     />                
                     <p className="text-sm font-bold">
                         {quantity}
@@ -45,7 +81,8 @@ const CartItem = ({ title, price, img, id, quantity }: CartItemType) => {
                             p-1 rounded-md
                             bg-[#C92A0E] text-white
                             cursor-pointer
-                        `} 
+                        `}
+                        onClick={handleIncrease}
                     />                            
                 </div>
             </div>
