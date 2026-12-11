@@ -33,7 +33,8 @@ const CartItem = ({ title, price, img, id, quantity }: CartItemType) => {
                             p-1 rounded-md
                             bg-[#C92A0E] text-white 
                             cursor-pointer
-                        `} 
+                        `}
+                        onClick={} 
                     />                
                     <p className="text-sm font-bold">
                         {quantity}
