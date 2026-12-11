@@ -2,7 +2,7 @@ import { Router } from 'express'
 import { auth, login, logout, register } from './controller/user-controller.js'
 import { authMiddleware } from './middlewares/auth.js'
 import { deleteProduct, getProducts } from "./controller/product-controller.js"
-import { getCartItems, createCartItems, decreaseCartItem } from './controller/cartItem-controller.js'
+import { getCartItems, createCartItems, decreaseCartItem, deleteCartItem } from './controller/cartItem-controller.js'
 import { createOrder } from './controller/order-controller.js'
 
 export const router = Router()
@@ -21,6 +21,7 @@ router.delete("/delete-product/:id", authMiddleware, deleteProduct)
 router.get("/get-cart-items", authMiddleware, getCartItems)
 router.post("/create-cart-item", authMiddleware, createCartItems)
 router.post("/decrease-cart-item", authMiddleware, decreaseCartItem)
+router.delete("/delete-cart-item/:productId", authMiddleware, deleteCartItem)
 
 // Orders
 router.post("/create-order", authMiddleware, createOrder)
